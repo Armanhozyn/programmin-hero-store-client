@@ -1,69 +1,108 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { Suspense, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { api } from '@/lib/api';
+import ProductCard from '@/components/ProductCard';
+import ProductControls from '@/components/ProductControls';
+import Pagination from '@/components/Pagination';
+
+function Catalog() {
+  const router = useRouter();
+  const params = useSearchParams();
+
+  const q = params.get('q') || '';
+  const category = params.get('category') || '';
+  const sort = params.get('sort') || 'newest';
+  const page = Number(params.get('page')) || 1;
+
+  const [state, setState] = useState({ loading: true, error: '', data: null });
+
+  useEffect(() => {
+    let cancelled = false;
+    const qs = new URLSearchParams();
+    if (q) qs.set('q', q);
+    if (category) qs.set('category', category);
+    qs.set('sort', sort);
+    qs.set('page', String(page));
+    qs.set('limit', '12');
+
+    setState((s) => ({ ...s, loading: true, error: '' }));
+
+    api(`/api/products?${qs.toString()}`)
+      .then((data) => {
+        if (!cancelled) setState({ loading: false, error: '', data });
+      })
+      .catch((err) => {
+        if (!cancelled) setState({ loading: false, error: err.message, data: null });
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [q, category, sort, page]);
+
+  function update(patch) {
+    const next = new URLSearchParams(params.toString());
+    for (const [key, value] of Object.entries(patch)) {
+      if (value) next.set(key, String(value));
+      else next.delete(key);
+    }
+    if (!('page' in patch)) next.delete('page');
+    router.push(`/?${next.toString()}`);
+  }
+
+  const { loading, error, data } = state;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-6xl p-4">
+      <h1 className="mb-4 text-2xl font-semibold">Products</h1>
+
+      <ProductControls q={q} category={category} sort={sort} onChange={update} />
+
+      {error && (
+        <div role="alert" className="mb-4 rounded bg-red-50 p-3 text-sm text-red-700">
+          {error}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      )}
+
+      {loading && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="h-60 animate-pulse rounded bg-gray-100" />
+          ))}
         </div>
-      </main>
-    </div>
+      )}
+
+      {!loading && data && data.items.length === 0 && (
+        <p className="rounded border p-8 text-center text-gray-500">
+          No products match your search.
+        </p>
+      )}
+
+      {!loading && data && data.items.length > 0 && (
+        <>
+          <p className="mb-3 text-sm text-gray-500">{data.total} products found</p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {data.items.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+          <Pagination
+            page={data.page}
+            totalPages={data.totalPages}
+            onChange={(p) => update({ page: p })}
+          />
+        </>
+      )}
+    </main>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={null}>
+      <Catalog />
+    </Suspense>
   );
 }
