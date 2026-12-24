@@ -7,6 +7,12 @@ import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '@/context/AuthContext';
 import { getRedirectPath } from '@/lib/auth';
 
+const DEMO_ACCOUNTS = [
+  { role: 'Customer', email: 'customer1@store.com', password: 'Password123!' },
+  { role: 'Seller', email: 'seller1@store.com', password: 'Password123!' },
+  { role: 'Admin', email: 'admin@store.com', password: 'Password123!' },
+];
+
 function LoginForm() {
   const { user, loading, login, googleLogin } = useAuth();
   const router = useRouter();
@@ -46,6 +52,12 @@ function LoginForm() {
     }
   }
 
+  function fillDemo(account) {
+    setEmail(account.email);
+    setPassword(account.password);
+    setError('');
+  }
+
   return (
     <main className="mx-auto max-w-sm p-6">
       <h1 className="mb-4 text-2xl font-semibold">Log in</h1>
@@ -60,6 +72,7 @@ function LoginForm() {
         <input
           type="email"
           required
+          autoComplete="email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -68,6 +81,7 @@ function LoginForm() {
         <input
           type="password"
           required
+          autoComplete="current-password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -88,6 +102,27 @@ function LoginForm() {
         </div>
       )}
 
+      <div className="mt-6 rounded border bg-gray-50 p-4">
+        <h2 className="mb-1 font-semibold">Demo accounts</h2>
+        <p className="mb-3 text-sm text-gray-600">Click a role to fill in the credentials.</p>
+        <div className="space-y-2">
+          {DEMO_ACCOUNTS.map((a) => (
+            <button
+              key={a.role}
+              type="button"
+              onClick={() => fillDemo(a)}
+              className="w-full rounded border bg-white p-2 text-left text-sm hover:bg-gray-100"
+            >
+              <span className="font-medium">{a.role}</span>
+              <br />
+              <span className="text-gray-600">{a.email}</span>
+              <br />
+              <span className="text-gray-600">{a.password}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <p className="mt-4 text-sm">
         No account?{' '}
         <Link
@@ -103,7 +138,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<p className="p-6">Loading...</p>}>
       <LoginForm />
     </Suspense>
   );
