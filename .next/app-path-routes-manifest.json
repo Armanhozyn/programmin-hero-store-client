@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/cart/page": "/cart",
+  "/checkout/cancel/page": "/checkout/cancel",
+  "/checkout/success/page": "/checkout/success",
+  "/dashboard/admin/page": "/dashboard/admin",
+  "/dashboard/customer/page": "/dashboard/customer",
+  "/dashboard/seller/page": "/dashboard/seller",
+  "/favicon.ico/route": "/favicon.ico",
+  "/login/page": "/login",
+  "/page": "/",
+  "/products/[id]/page": "/products/[id]",
+  "/register/page": "/register"
+}

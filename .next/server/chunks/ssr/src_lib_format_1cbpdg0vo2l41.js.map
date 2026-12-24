@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/lib/format.js"],"sourcesContent":["export function formatPrice(cents) {\r\n  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(\r\n    (cents || 0) / 100\r\n  );\r\n}"],"names":["formatPrice","cents","Intl","NumberFormat","style","currency","format"],"mappings":"WAAO,SAASA,AAAYC,CAAK,EAC/B,OAAO,IAAIC,KAAKC,YAAY,CAAC,QAAS,CAAEC,MAAO,WAAYC,SAAU,KAAM,GAAGC,MAAM,CAClF,CAACL,GAAS,CAAC,EAAI,IAEnB"}},
+    {"offset": {"line": 0, "column": 156}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}
