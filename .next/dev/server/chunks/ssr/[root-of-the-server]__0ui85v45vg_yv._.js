@@ -345,7 +345,7 @@ __turbopack_context__.s([
     "api",
     ()=>api
 ]);
-const API_URL = ("TURBOPACK compile-time value", "http://localhost:5000");
+const API_URL = ("TURBOPACK compile-time value", "http://storeapi.sydmin.com");
 async function api(path, { method = 'GET', body, headers } = {}) {
     const res = await fetch(`${API_URL}${path}`, {
         method,
