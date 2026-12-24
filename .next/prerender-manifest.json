@@ -362,9 +362,9 @@
     "/login": {
       "renderingMode": "PARTIALLY_STATIC",
       "routeType": "page",
-      "response": "complete",
+      "response": "initial",
       "compute": "static",
-      "htmlSize": 9007,
+      "htmlSize": 8026,
       "experimentalPPR": true,
       "experimentalBypassFor": [
         {
