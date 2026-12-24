@@ -1,10 +1,10 @@
 import RequireAuth from '@/components/RequireAuth';
-import DashboardPlaceholder from '@/components/DashboardPlaceholder';
+import CustomerDashboard from '@/components/CustomerDashboard';
 
 export default function CustomerDashboardPage() {
   return (
     <RequireAuth roles={['CUSTOMER']}>
-      <DashboardPlaceholder title="Customer dashboard" />
+      <CustomerDashboard />
     </RequireAuth>
   );
 }

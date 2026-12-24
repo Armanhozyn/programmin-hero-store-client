@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "start": "NODE_ENV=production node server.js"
   },
   "dependencies": {
     "@react-oauth/google": "^0.13.5",

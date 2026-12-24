@@ -1,12 +1,10 @@
 import RequireAuth from '@/components/RequireAuth';
-import DashboardPlaceholder from '@/components/DashboardPlaceholder';
-import SellerProducts from '@/components/SellerProducts';
+import SellerDashboard from '@/components/SellerDashboard';
 
 export default function SellerDashboardPage() {
   return (
     <RequireAuth roles={['SELLER']}>
-      <DashboardPlaceholder title="Seller dashboard" />
-      <SellerProducts />
+      <SellerDashboard />
     </RequireAuth>
   );
 }

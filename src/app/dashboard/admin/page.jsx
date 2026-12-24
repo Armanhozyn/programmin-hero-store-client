@@ -1,10 +1,10 @@
 import RequireAuth from '@/components/RequireAuth';
-import DashboardPlaceholder from '@/components/DashboardPlaceholder';
+import AdminDashboard from '@/components/AdminDashboard';
 
 export default function AdminDashboardPage() {
   return (
     <RequireAuth roles={['ADMIN']}>
-      <DashboardPlaceholder title="Admin dashboard" />
+      <AdminDashboard />
     </RequireAuth>
   );
 }

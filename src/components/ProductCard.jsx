@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
   return (
     <Link
       href={`/products/${product.id}`}
-      className="block rounded border bg-white p-4 transition hover:shadow"
+      className="block rounded border bg-dark p-4 transition hover:shadow"
     >
       <div className="mb-3 flex h-32 items-center justify-center rounded bg-gray-100 text-sm text-gray-400">
         {product.category}
